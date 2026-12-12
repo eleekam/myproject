@@ -1,152 +1,34 @@
-/* Basic style for the whole website */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background-color: #f5f5f5;
-    color: #222;
-    line-height: 1.6;
-}
-
-/* Header and menu used on every page */
-header {
-    background-color: #23466c;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0 0 12px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 4px 8px;
-}
-
-nav a:hover {
-    background-color: #41678e;
-    text-decoration: underline;
-}
-
-/* Main content area */
-main {
-    background-color: white;
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 25px;
-}
-
-section { margin-bottom: 30px; }
-h1, h2, h3 { color: #23466c; }
-header h1 { color: white; }
-p { margin-top: 8px; }
-a { color: #165b9d; }
-a:hover { color: #092f54; }
-
-/* Put homepage links and definitions in columns */
-.card-grid, .concept-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.info-card, .concept-grid article {
-    border: 1px solid #ccc;
-    background-color: #fafafa;
-    padding: 15px;
-}
-
-.info-card h3, .concept-grid h2 { margin-top: 0; }
-
-/* Images and diagrams */
-img { max-width: 100%; height: auto; }
-figure { margin: 20px 0; text-align: center; }
-figcaption { font-size: 14px; color: #555; }
-
-/* Tables */
+/* Shared styles and flexible desktop layout */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.65; background: #f1f5f9; color: #233247; }
+header, footer { background: #173554; color: white; padding: 20px; text-align: center; }
+.site-title { font-size: 1.65rem; font-weight: bold; margin: 0 0 12px; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+nav a { color: white; padding: 10px 14px; text-decoration: none; border-radius: 5px; }
+nav a:hover, nav a[aria-current="page"] { background: #38678f; }
+main { width: 92%; max-width: 1000px; margin: 24px auto; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2rem; } h2 { font-size: 1.4rem; }
+section { background: white; border: 1px solid #d9e2eb; border-radius: 8px; padding: 24px; margin: 20px 0; }
+a { color: #145b92; overflow-wrap: anywhere; } footer a { color: white; }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+article { padding: 14px; background: #edf4fa; border-radius: 6px; }
+/* Images scale down and tables scroll inside their own container if needed. */
+img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
-th, td { border: 1px solid #999; padding: 9px; text-align: left; }
-th { background-color: #e0eaf3; }
-
-/* About page */
-.about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-
-/* Footer */
-footer { text-align: center; padding: 18px; background-color: #e1e1e1; }
-footer p { margin: 4px; }
-
-/* Keep pages readable on small screens */
-@media (max-width: 650px) {
-    main { margin: 10px; padding: 15px; }
-    .card-grid, .concept-grid, .about-grid { grid-template-columns: 1fr; }
-}
-
-/* New content sections for Milestone 2 */
-
-.new-content {
-  margin-top: 40px;
-  padding: 25px;
-  background-color: #f4f7fb;
-  border-radius: 12px;
-}
-
-.new-content h2 {
-  color: #17365d;
-  margin-bottom: 15px;
-}
-
-.new-content p {
-  line-height: 1.7;
-}
-
-.example-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
-.example-card {
-  background-color: white;
-  padding: 20px;
-  border-radius: 10px;
-  border: 1px solid #dce4ee;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
-}
-
-.example-card h3 {
-  color: #17365d;
-  margin-top: 0;
-}
-
-.example-card p {
-  color: #374151;
-  font-size: 15px;
-}
-
-/* Small hover effect */
-
-.example-card:hover {
-  transform: translateY(-3px);
-  transition: transform 0.2s;
-}
-
-/* Mobile-friendly spacing */
-
-@media (max-width: 600px) {
-  .new-content {
-    padding: 15px;
-  }
-}
+table { width: 100%; border-collapse: collapse; min-width: 330px; }
+th, td { border: 1px solid #c7d4e0; text-align: left; padding: 10px; } th { background: #e3edf7; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf4fa; padding: 12px; }
+dt { font-weight: bold; margin-top: 14px; } dd { margin-left: 0; }
+fieldset { min-width: 0; border: 1px solid #c7d4e0; padding: 12px; margin: 16px 0; border-radius: 6px; }
+legend { font-weight: bold; max-width: 100%; }
+label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+input[type="radio"] { width: 18px; height: 18px; flex-shrink: 0; }
+button { background: #173554; color: white; border: 0; border-radius: 5px; padding: 12px 18px; min-height: 44px; font: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; } .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid #e29b24; outline-offset: 3px; }
+#result { font-weight: bold; }
+/* Tablet breakpoint: fewer columns and smaller spacing. */
+@media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } section { padding: 18px; } }
+/* Phone breakpoint: one column, larger touch targets and stacked buttons. */
+@media (max-width: 600px) { header, footer { padding: 14px; } .site-title { font-size: 1.3rem; } nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } nav a { background: #244969; min-height: 44px; } main { width: 94%; margin: 16px auto; } h1 { font-size: 1.55rem; } section { padding: 14px; } .card-grid { grid-template-columns: 1fr; } .actions { flex-direction: column; } button { width: 100%; } th, td { padding: 7px; } }
